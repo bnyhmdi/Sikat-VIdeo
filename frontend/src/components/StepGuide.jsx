@@ -76,7 +76,7 @@ export default function StepGuide({ onTryNow }) {
     <section 
       ref={sectionRef}
       id="steps-section" 
-      className="sticky top-[78px] z-30 w-full min-h-[calc(100vh-78px)] bg-[#E9DEFF] border-t-[5px] border-black stack-shadow flex flex-col justify-center items-center py-8 md:py-12 px-4 md:px-8 relative overflow-hidden"
+      className="relative z-20 w-full bg-[#E9DEFF] border-b-[5px] border-black flex flex-col justify-center items-center py-12 md:py-20 px-4 md:px-8 overflow-hidden"
     >
       {/* Hatch Pattern Overlay */}
       <div className="absolute inset-0 bg-hatch opacity-25 pointer-events-none z-0" />

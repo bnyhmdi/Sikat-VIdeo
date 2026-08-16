@@ -73,7 +73,7 @@ export default function PlatformGrid({ onSelectPlatform }) {
     <section 
       ref={sectionRef}
       id="platforms-section" 
-      className="sticky top-[78px] z-20 w-full min-h-[calc(100vh-78px)] bg-[#f3f3f3] border-t-[5px] border-black stack-shadow flex flex-col justify-center items-center py-6 md:py-10 px-4 md:px-8 relative"
+      className="relative z-20 w-full bg-[#f3f3f3] border-b-[5px] border-black flex flex-col justify-center items-center py-12 md:py-20 px-4 md:px-8 overflow-hidden"
     >
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none z-0" />

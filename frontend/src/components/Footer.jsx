@@ -17,11 +17,11 @@ export default function Footer({ onOpenGuide, onOpenDonate }) {
 
   return (
     <>
-      {/* Tentang Kami Section (Stacked Layer 6) */}
+      {/* Tentang Kami Section (Layer 6) */}
       <section 
         ref={aboutRef}
         id="about-section" 
-        className="sticky top-[78px] z-60 w-full min-h-[calc(100vh-78px)] bg-[#ffb3af] border-t-[5px] border-black stack-shadow flex flex-col items-center justify-center px-4 md:px-8 py-12 md:py-16 overflow-hidden relative"
+        className="relative z-20 w-full bg-[#ffb3af] border-b-[5px] border-black flex flex-col items-center justify-center px-4 md:px-8 py-16 md:py-24 overflow-hidden"
       >
         {/* Floating Geometric Elements */}
         <div className="absolute top-8 left-8 w-16 h-16 bg-[#00D1FF] neo-border neo-shadow rotate-12 pointer-events-none hidden sm:block animate-float1" />
@@ -50,11 +50,11 @@ export default function Footer({ onOpenGuide, onOpenDonate }) {
         </div>
       </section>
 
-      {/* Giant Footer (Stacked Layer 7) */}
+      {/* Giant Footer (Layer 7) */}
       <footer 
         ref={footerRef}
         id="footer-section" 
-        className="relative z-70 w-full min-h-[calc(100vh-78px)] bg-white border-t-[6px] border-black stack-shadow-lg flex flex-col items-center justify-center py-16 md:py-24 px-4 md:px-8 text-center overflow-hidden"
+        className="relative z-20 w-full bg-white flex flex-col items-center justify-center py-16 md:py-24 px-4 md:px-8 text-center overflow-hidden"
       >
         {/* Grid pattern background */}
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />

@@ -217,12 +217,10 @@ export default function App() {
   };
 
   const scrollToPlatforms = () => {
-    const hero = document.getElementById('hero-section');
-    const heroH = hero ? hero.offsetHeight : (window.innerHeight - 78);
-    window.scrollTo({
-      top: heroH,
-      behavior: 'smooth'
-    });
+    const el = document.getElementById('platforms-section');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (

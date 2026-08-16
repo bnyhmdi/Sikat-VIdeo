@@ -65,7 +65,7 @@ export default function FeaturesGrid() {
     <section 
       ref={sectionRef}
       id="features-section" 
-      className="sticky top-[78px] z-40 w-full min-h-[calc(100vh-78px)] bg-[#FFFBEB] border-t-[5px] border-black stack-shadow flex flex-col justify-center items-center py-6 md:py-10 px-4 md:px-8 relative"
+      className="relative z-20 w-full bg-[#FFFBEB] border-b-[5px] border-black flex flex-col justify-center items-center py-12 md:py-20 px-4 md:px-8 overflow-hidden"
     >
       {/* Background Dots Pattern */}
       <div className="absolute inset-0 bg-dots-pattern opacity-40 pointer-events-none z-0" />

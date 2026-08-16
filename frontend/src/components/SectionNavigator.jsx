@@ -18,21 +18,19 @@ export default function SectionNavigator() {
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const triggerPoint = scrollY + 200;
       
-      let cumulative = 0;
-      let matchedId = SECTIONS[0].id;
-      
-      for (let i = 0; i < SECTIONS.length; i++) {
-        const el = document.getElementById(SECTIONS[i].id);
-        const h = el ? el.offsetHeight : (window.innerHeight - 78);
-        
-        if (scrollY >= cumulative - 80) {
-          matchedId = SECTIONS[i].id;
+      let currentSection = SECTIONS[0].id;
+      for (const sec of SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (el) {
+          const top = el.offsetTop;
+          if (triggerPoint >= top) {
+            currentSection = sec.id;
+          }
         }
-        cumulative += h;
       }
-      
-      setActiveId(matchedId);
+      setActiveId(currentSection);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -49,27 +47,11 @@ export default function SectionNavigator() {
       return;
     }
 
-    if (id === 'footer-section') {
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-      setActiveId('footer-section');
-      return;
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveId(id);
     }
-
-    let targetScrollY = 0;
-    for (let i = 0; i < SECTIONS.length; i++) {
-      if (SECTIONS[i].id === id) {
-        break;
-      }
-      const el = document.getElementById(SECTIONS[i].id);
-      const h = el ? el.offsetHeight : (window.innerHeight - 78);
-      targetScrollY += h;
-    }
-
-    window.scrollTo({
-      top: targetScrollY,
-      behavior: 'smooth'
-    });
-    setActiveId(id);
   };
 
   return (

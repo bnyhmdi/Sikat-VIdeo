@@ -39,7 +39,7 @@ export default function FAQSection() {
     <section 
       ref={sectionRef}
       id="faq-section" 
-      className="sticky top-[78px] z-50 w-full min-h-[calc(100vh-78px)] bg-[#E8FBE8] border-t-[5px] border-black stack-shadow flex flex-col justify-center items-center py-6 md:py-10 px-4 md:px-8 relative"
+      className="relative z-20 w-full bg-[#E8FBE8] border-b-[5px] border-black flex flex-col justify-center items-center py-12 md:py-20 px-4 md:px-8 overflow-hidden"
     >
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none z-0" />
