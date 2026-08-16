@@ -1,0 +1,619 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #f9f9f9;
+    --border-color: #1b1b1b;
+    --shadow-color: #1b1b1b;
+    --color-primary: #FFDE00;
+    --color-accent: #00D1FF;
+    --color-secondary: #FF5C5C;
+  }
+
+  .dark {
+    --bg-main: #121212;
+    --border-color: #f9f9f9;
+    --shadow-color: #FFDE00;
+    --color-primary: #FFDE00;
+    --color-accent: #00D1FF;
+    --color-secondary: #FF5C5C;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: #1b1b1b;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    color: #f9f9f9;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Neo-Brutalist Utility Classes */
+.neo-border {
+  border: 4px solid #1b1b1b;
+}
+
+.neo-border-thick {
+  border: 5px solid #1b1b1b;
+}
+
+.neo-border-sm {
+  border: 2px solid #1b1b1b;
+}
+
+.neo-shadow {
+  box-shadow: 6px 6px 0px 0px #1b1b1b;
+}
+
+.neo-shadow-lg {
+  box-shadow: 8px 8px 0px 0px #1b1b1b;
+}
+
+.neo-shadow-xl {
+  box-shadow: 12px 12px 0px 0px #1b1b1b;
+}
+
+.neo-shadow-sm {
+  box-shadow: 4px 4px 0px 0px #1b1b1b;
+}
+
+.neo-shadow-cyan {
+  box-shadow: 6px 6px 0px 0px #00D1FF;
+}
+
+.neo-shadow-yellow {
+  box-shadow: 6px 6px 0px 0px #FFDE00;
+}
+
+.neo-shadow-pink {
+  box-shadow: 6px 6px 0px 0px #FF5C5C;
+}
+
+/* Stacking Clapping Cards Shadows */
+.stack-shadow {
+  box-shadow: 0 -16px 0px 0px #1b1b1b, 0 -24px 30px rgba(0, 0, 0, 0.15);
+}
+
+.stack-shadow-lg {
+  box-shadow: 0 -20px 0px 0px #1b1b1b, 0 -30px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Interactive States & Micro-Animations */
+.neo-btn {
+  border: 4px solid #1b1b1b;
+  box-shadow: 6px 6px 0px 0px #1b1b1b;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.neo-btn:hover {
+  transform: translate(-3px, -3px) rotate(-0.5deg) scale(1.02);
+  box-shadow: 10px 10px 0px 0px #1b1b1b;
+}
+
+.neo-btn:active {
+  transform: translate(4px, 4px) rotate(0deg) scale(0.98);
+  box-shadow: 0px 0px 0px 0px #1b1b1b;
+}
+
+.neo-card-hover {
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.neo-card-hover:hover {
+  transform: translateY(-8px) rotate(-1deg) scale(1.01);
+  box-shadow: 12px 12px 0px 0px #1b1b1b;
+}
+
+/* Shimmer shine across button on hover */
+.neo-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: rotate(25deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.neo-btn:hover::after {
+  left: 140%;
+  transition: left 0.65s ease-in-out;
+}
+
+/* Hatch & Texture Backgrounds */
+.bg-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.12),
+    rgba(0, 0, 0, 0.12) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.bg-hatch-dense {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(27, 27, 27, 0.15),
+    rgba(27, 27, 27, 0.15) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+}
+
+.bg-dots-pattern {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.15) 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+/* Animated Striped Progress Bar */
+.bg-striped-animated {
+  background-size: 30px 30px;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.3) 75%,
+    transparent 75%,
+    transparent
+  );
+  animation: stripeMove 1s linear infinite;
+}
+
+@keyframes stripeMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 30px 0;
+  }
+}
+
+/* Infinite Seamless Marquee (Right to Left) */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-smooth {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.animate-marquee-smooth:hover {
+  animation-play-state: paused;
+}
+
+/* Link Paste Burst & Micro-Animations */
+@keyframes pastePop {
+  0% {
+    transform: scale(0.96) rotate(-1deg);
+    box-shadow: 0 0 0 0px #FFDE00, 6px 6px 0px #1b1b1b;
+  }
+  50% {
+    transform: scale(1.03) rotate(1deg);
+    box-shadow: 0 0 0 10px rgba(255, 222, 0, 0.6), 14px 14px 0px #1b1b1b;
+  }
+  100% {
+    transform: scale(1) rotate(-0.5deg);
+    box-shadow: 0 0 0 0px transparent, 8px 8px 0px #1b1b1b;
+  }
+}
+
+@keyframes badgeSlam {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.6) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.12) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-2deg);
+  }
+}
+
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--tr));
+  }
+}
+
+.animate-paste-pop {
+  animation: pastePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-badge-slam {
+  animation: badgeSlam 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Crowded Floating Abstract Objects Keyframes */
+@keyframes float1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(6deg);
+  }
+}
+
+@keyframes float2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(12deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes float3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: translateY(-18px) rotate(-4deg) scale(1.08);
+  }
+}
+
+@keyframes thump {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-float1 {
+  animation: float1 5s ease-in-out infinite;
+}
+
+.animate-float2 {
+  animation: float2 6s ease-in-out infinite;
+}
+
+.animate-float3 {
+  animation: float3 7s ease-in-out infinite;
+}
+
+.animate-thump {
+  animation: thump 1.8s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 1.2s ease-in-out infinite;
+}
+
+.particle-bubble {
+  position: absolute;
+  pointer-events: none;
+  animation: particleBurst 0.75s ease-out forwards;
+}
+
+@keyframes keystrokePop {
+  0% {
+    transform: scale(0.995) translateY(0);
+  }
+  50% {
+    transform: scale(1.012) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-keystroke {
+  animation: keystrokePop 0.15s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f9f9f9;
+  border-left: 4px solid #1b1b1b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFDE00;
+  border: 3px solid #1b1b1b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00D1FF;
+}
+
+/* Sticker / Badge Rotate helper */
+.badge-sticker {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 3px solid #1b1b1b;
+  box-shadow: 3px 3px 0px 0px #1b1b1b;
+  transition: transform 0.2s ease;
+}
+
+.badge-sticker:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Noise overlay */
+.noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Intro Preloader & Staggered Cascade Entrance Animations */
+@keyframes introCardSlam {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9) rotate(-4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(-1.5deg);
+  }
+}
+
+@keyframes introPunchlineSlam {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.85) rotate(6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.05) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(1.5deg);
+  }
+}
+
+/* Pure Smooth Fade Out (Tiba-tiba menghilang pelan tanpa maju/zoom) */
+@keyframes pureFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+/* Staggered Pop-Up Spring Animations */
+@keyframes springPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) translateY(20px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(80px) scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-4px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-intro-card {
+  animation: introCardSlam 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-intro-punchline {
+  animation: introPunchlineSlam 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-pure-fade-out {
+  animation: pureFadeOut 0.85s ease-out forwards;
+}
+
+.pop-entrance-top {
+  animation: popFromTop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pop-entrance-spring {
+  animation: springPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pop-entrance-right {
+  animation: popFromRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Scroll-Triggered Relaxed Staggered Pop-In Utilities */
+.scroll-item-hidden {
+  opacity: 0;
+  transform: translateY(32px) scale(0.92);
+  transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-item-visible {
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+  transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-title-hidden {
+  opacity: 0;
+  transform: translateY(36px) scale(0.85) rotate(-2deg);
+  transition: opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-title-visible {
+  opacity: 1;
+  transform: translateY(0px) scale(1) rotate(-0.5deg);
+  transition: opacity 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+/* Animasi Abstrak Per-Huruf (Rotasi & Skala Kaku Tanpa Pindah Tempat untuk JANUARC PROJECT) */
+@keyframes letterAbstrak1 {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-3.5deg) scale(1.04);
+  }
+  45% {
+    transform: rotate(2.5deg) scale(0.96);
+  }
+  70% {
+    transform: rotate(-1.5deg) scale(1.02);
+  }
+  85% {
+    transform: rotate(3deg) scale(0.98);
+  }
+}
+
+@keyframes letterAbstrak2 {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(3.2deg) scale(0.97);
+  }
+  50% {
+    transform: rotate(-2.8deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(1.8deg) scale(0.99);
+  }
+  90% {
+    transform: rotate(-2deg) scale(1.02);
+  }
+}
+
+@keyframes letterAbstrak3 {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  15% {
+    transform: rotate(-2.2deg) scale(1.03);
+  }
+  40% {
+    transform: rotate(3.8deg) scale(0.96);
+  }
+  65% {
+    transform: rotate(-3deg) scale(1.04);
+  }
+  85% {
+    transform: rotate(1.5deg) scale(0.98);
+  }
+}
+
+.animate-letter-1 {
+  animation: letterAbstrak1 3.2s cubic-bezier(0.68, -0.2, 0.27, 1.25) infinite;
+  transform-origin: center center;
+  display: inline-block;
+  will-change: transform;
+}
+
+.animate-letter-2 {
+  animation: letterAbstrak2 3.8s cubic-bezier(0.68, -0.2, 0.27, 1.25) infinite;
+  transform-origin: center center;
+  display: inline-block;
+  will-change: transform;
+}
+
+.animate-letter-3 {
+  animation: letterAbstrak3 4.4s cubic-bezier(0.68, -0.2, 0.27, 1.25) infinite;
+  transform-origin: center center;
+  display: inline-block;
+  will-change: transform;
+}

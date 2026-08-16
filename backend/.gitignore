@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets (CRITICAL FOR PRIVACY)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+cookies.txt
+*.cookies
+*.db
+temp_*
+*.key
+*.pem
+*.cert
+
+# Temporary downloads & runtime artifacts
+downloads/*
+!downloads/.gitkeep
+logs/*
+!logs/.gitkeep
+data/*
+!data/.gitkeep
+bin/*
+!bin/.gitkeep
+
+# System & OS
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
