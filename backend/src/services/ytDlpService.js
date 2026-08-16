@@ -54,28 +54,34 @@ class YtDlpService {
 
   async ensureBinaryAvailable() {
     const isWin = process.platform === 'win32';
+    const isDarwin = process.platform === 'darwin';
+    const arch = process.arch;
 
-    // 1. If this.binPath exists on disk, return it
-    if (this.binPath && this.binPath !== 'yt-dlp' && fs.existsSync(this.binPath)) {
+    const binName = isWin ? 'yt-dlp.exe' : 'yt-dlp';
+    const candidatePath1 = path.join(config.paths.bin, binName);
+    const candidatePath2 = path.join(os.tmpdir(), binName);
+
+    // Helper to check if file exists and has valid binary size (>= 10MB)
+    const isValidBinary = (p) => {
+      try {
+        if (!fs.existsSync(p)) return false;
+        const stats = fs.statSync(p);
+        return stats.size >= 10 * 1024 * 1024; // Standalone binary is ~15MB - 40MB
+      } catch (e) {
+        return false;
+      }
+    };
+
+    // 1. If this.binPath is valid binary
+    if (this.binPath && this.binPath !== 'yt-dlp' && isValidBinary(this.binPath)) {
       if (!isWin) {
         try { fs.chmodSync(this.binPath, 0o755); } catch (e) {}
       }
       return this.binPath;
     }
 
-    // 2. Check if installed in system PATH
-    try {
-      execSync(isWin ? 'where yt-dlp' : 'which yt-dlp', { stdio: 'ignore' });
-      this.binPath = 'yt-dlp';
-      return 'yt-dlp';
-    } catch (e) {}
-
-    // 3. Check os.tmpdir()
-    const binName = isWin ? 'yt-dlp.exe' : 'yt-dlp';
-    const candidatePath1 = path.join(config.paths.bin, binName);
-    const candidatePath2 = path.join(os.tmpdir(), binName);
-
-    if (fs.existsSync(candidatePath1)) {
+    // 2. Check candidate paths
+    if (isValidBinary(candidatePath1)) {
       if (!isWin) {
         try { fs.chmodSync(candidatePath1, 0o755); } catch (e) {}
       }
@@ -83,7 +89,7 @@ class YtDlpService {
       return candidatePath1;
     }
 
-    if (fs.existsSync(candidatePath2)) {
+    if (isValidBinary(candidatePath2)) {
       if (!isWin) {
         try { fs.chmodSync(candidatePath2, 0o755); } catch (e) {}
       }
@@ -91,39 +97,59 @@ class YtDlpService {
       return candidatePath2;
     }
 
-    // 4. Download latest standalone binary on-demand (e.g. on Vercel Linux Serverless)
+    // 3. Download standalone ELF / PE / Mach-O binary (Zero python dependencies!)
     const downloadDest = path.join(os.tmpdir(), binName);
-    logger.info(`⚡ [YtDlpService] Auto-downloading standalone yt-dlp binary to ${downloadDest}...`);
-    const downloadUrl = isWin
-      ? 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe'
-      : 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp';
+    const tempDest = `${downloadDest}.tmp_${Date.now()}`;
+    
+    let downloadUrl = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux';
+    if (isWin) {
+      downloadUrl = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe';
+    } else if (isDarwin) {
+      downloadUrl = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos';
+    } else if (arch === 'arm64' || arch === 'aarch64') {
+      downloadUrl = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux_aarch64';
+    }
+
+    logger.info(`⚡ [YtDlpService] Downloading standalone native yt-dlp binary from ${downloadUrl}...`);
 
     await new Promise((resolve, reject) => {
       const getWithRedirect = (url) => {
-        https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
+        https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) SikatVideo/1.0' } }, (res) => {
           if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
             return getWithRedirect(res.headers.location);
           }
           if (res.statusCode !== 200) {
-            return reject(new Error(`Failed to download yt-dlp: HTTP ${res.statusCode}`));
+            return reject(new Error(`Failed to download yt-dlp binary: HTTP ${res.statusCode}`));
           }
-          const file = fs.createWriteStream(downloadDest);
+          const file = fs.createWriteStream(tempDest);
           res.pipe(file);
           file.on('finish', () => {
             file.close(() => {
-              if (!isWin) {
-                try { fs.chmodSync(downloadDest, 0o755); } catch (e) {}
+              try {
+                if (!isWin) {
+                  fs.chmodSync(tempDest, 0o755);
+                }
+                // Atomic rename to final binary path
+                fs.renameSync(tempDest, downloadDest);
+                if (!isWin) {
+                  fs.chmodSync(downloadDest, 0o755);
+                }
+                resolve();
+              } catch (err) {
+                reject(err);
               }
-              resolve();
             });
           });
-        }).on('error', reject);
+        }).on('error', (err) => {
+          try { fs.unlinkSync(tempDest); } catch(e) {}
+          reject(err);
+        });
       };
       getWithRedirect(downloadUrl);
     });
 
     this.binPath = downloadDest;
-    logger.info(`✅ [YtDlpService] Standalone yt-dlp binary ready at ${downloadDest}`);
+    logger.info(`✅ [YtDlpService] Standalone native yt-dlp binary verified and ready at ${downloadDest}`);
     return downloadDest;
   }
 

@@ -27,8 +27,8 @@ function getPlatformBinaryInfo() {
       isWindows: false
     };
   } else {
-    // Linux / FreeBSD / other Unix
-    let url = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp';
+    // Linux / FreeBSD / other Unix (Standalone ELF binary with bundled Python)
+    let url = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux';
     if (arch === 'arm64' || arch === 'aarch64') {
       url = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux_aarch64';
     } else if (arch === 'arm') {
