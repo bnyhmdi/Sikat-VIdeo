@@ -17,11 +17,11 @@ export default function Footer({ onOpenGuide, onOpenDonate }) {
 
   return (
     <>
-      {/* Tentang Kami Section (Layer 6) */}
+      {/* Tentang Kami Section (Stacked Layer 6) */}
       <section 
         ref={aboutRef}
         id="about-section" 
-        className="relative z-20 w-full bg-[#ffb3af] border-b-[5px] border-black flex flex-col items-center justify-center px-4 md:px-8 py-16 md:py-24 overflow-hidden"
+        className="sticky top-[64px] sm:top-[78px] z-60 w-full min-h-[calc(100vh-64px)] sm:min-h-[calc(100vh-78px)] bg-[#ffb3af] border-t-[5px] border-black stack-shadow flex flex-col items-center justify-center px-3 sm:px-6 md:px-8 py-8 sm:py-12 md:py-16 overflow-hidden relative"
       >
         {/* Floating Geometric Elements */}
         <div className="absolute top-8 left-8 w-16 h-16 bg-[#00D1FF] neo-border neo-shadow rotate-12 pointer-events-none hidden sm:block animate-float1" />
@@ -30,19 +30,19 @@ export default function Footer({ onOpenGuide, onOpenDonate }) {
         <div className="absolute bottom-1/4 left-[8%] w-10 h-10 bg-[#FF5C5C] rounded-full neo-border neo-shadow pointer-events-none hidden md:block animate-float1" />
 
         {/* Central Card with smooth pop-in entrance */}
-        <div className={`relative z-10 max-w-3xl w-full bg-white p-6 md:p-10 neo-border neo-shadow-xl -rotate-1 flex flex-col items-center ${isAboutInView ? 'scroll-item-visible' : 'scroll-item-hidden'}`}>
+        <div className={`relative z-10 max-w-3xl w-full bg-white p-4 sm:p-6 md:p-10 neo-border neo-shadow-lg sm:neo-shadow-xl -rotate-1 flex flex-col items-center ${isAboutInView ? 'scroll-item-visible' : 'scroll-item-hidden'}`}>
           
-          <h2 className="font-['Space_Grotesk'] text-2xl sm:text-4xl font-black uppercase mb-4 text-center bg-[#00D1FF] inline-block px-6 py-2 neo-border neo-shadow -translate-y-10 md:-translate-y-12 rotate-2">
+          <h2 className="font-['Space_Grotesk'] text-xl sm:text-2xl md:text-4xl font-black uppercase mb-3 sm:mb-4 text-center bg-[#00D1FF] inline-block px-4 sm:px-6 py-1.5 sm:py-2 neo-border neo-shadow -translate-y-8 sm:-translate-y-10 md:-translate-y-12 rotate-2">
             SIAPA KAMI?
           </h2>
 
-          <p className="font-['Plus_Jakarta_Sans'] text-base sm:text-lg md:text-xl font-bold text-center leading-relaxed text-black -mt-4 mb-4">
-            <span className="bg-[#FFDE00] px-2 py-0.5 neo-border-sm">SIKAT VIDEO!</span> adalah solusi downloader video paling gila dan tercepat di jagat maya. Kami hadir untuk memudahkan kamu mengambil konten favorit dari TikTok, IG, hingga YouTube tanpa ribet, tanpa watermark, dan 100% gratis.
+          <p className="font-['Plus_Jakarta_Sans'] text-xs sm:text-base md:text-xl font-bold text-center leading-relaxed text-black -mt-3 sm:-mt-4 mb-3 sm:mb-4">
+            <span className="bg-[#FFDE00] px-1.5 sm:px-2 py-0.5 neo-border-sm">SIKAT VIDEO!</span> adalah solusi downloader video paling gila dan tercepat di jagat maya. Kami hadir untuk memudahkan kamu mengambil konten favorit dari TikTok, IG, hingga YouTube tanpa ribet, tanpa watermark, dan 100% gratis.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-2">
-            <div className="bg-[#f3f3f3] px-3.5 py-1.5 neo-border font-['Space_Grotesk'] font-bold text-xs md:text-sm flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-1 sm:mt-2">
+            <div className="bg-[#f3f3f3] px-2.5 sm:px-3.5 py-1 sm:py-1.5 neo-border font-['Space_Grotesk'] font-bold text-[11px] sm:text-xs md:text-sm flex items-center gap-1.5 sm:gap-2">
+              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
               <span>100% Tanpa Tracking Iklan Jahat</span>
             </div>
           </div>
@@ -50,11 +50,11 @@ export default function Footer({ onOpenGuide, onOpenDonate }) {
         </div>
       </section>
 
-      {/* Giant Footer (Layer 7) */}
+      {/* Giant Footer (Stacked Layer 7) */}
       <footer 
         ref={footerRef}
         id="footer-section" 
-        className="relative z-20 w-full bg-white flex flex-col items-center justify-center py-16 md:py-24 px-4 md:px-8 text-center overflow-hidden"
+        className="relative z-70 w-full min-h-[calc(100vh-64px)] sm:min-h-[calc(100vh-78px)] bg-white border-t-[6px] border-black stack-shadow-lg flex flex-col items-center justify-center py-10 sm:py-16 md:py-24 px-3 sm:px-6 md:px-8 text-center overflow-hidden"
       >
         {/* Grid pattern background */}
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />

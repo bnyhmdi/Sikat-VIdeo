@@ -138,7 +138,7 @@ export default function HeroSection({
   };
 
   return (
-    <section id="hero-section" className="relative z-10 w-full min-h-[calc(100vh-78px)] flex flex-col items-center justify-center text-center px-4 md:px-8 py-10 md:py-20 bg-[#f9f9f9] border-b-[5px] border-black overflow-hidden">
+    <section id="hero-section" className="sticky top-[64px] sm:top-[78px] z-10 w-full min-h-[calc(100vh-64px)] sm:min-h-[calc(100vh-78px)] flex flex-col items-center justify-center text-center px-3 sm:px-6 md:px-8 py-6 sm:py-10 md:py-16 relative bg-[#f9f9f9] border-b-[5px] border-black overflow-hidden">
       
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none z-0" />
