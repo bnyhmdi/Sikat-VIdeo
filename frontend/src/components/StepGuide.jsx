@@ -115,7 +115,7 @@ export default function StepGuide({ onTryNow }) {
         </div>
 
         {/* 3 Step Cards Grid with Flow Indicators */}
-        <div className="grid md:grid-cols-3 gap-2.5 sm:gap-4 md:gap-6 w-full max-w-5xl relative z-10">
+        <div className="grid md:grid-cols-3 gap-2 sm:gap-4 md:gap-6 w-full max-w-5xl relative z-10">
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
@@ -123,36 +123,36 @@ export default function StepGuide({ onTryNow }) {
                 key={idx}
                 onMouseEnter={() => sounds.playPop(350 + idx * 100)}
                 style={{ transitionDelay: `${idx * 60}ms` }}
-                className={`bg-white neo-border p-3 sm:p-4 md:p-5 relative group transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] ${step.rotation} hover:rotate-0 hover:z-30 cursor-default flex flex-col justify-between ${
+                className={`bg-white neo-border p-2.5 sm:p-4 md:p-5 relative group transition-all duration-300 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] ${step.rotation} hover:rotate-0 hover:z-30 cursor-default flex flex-col justify-between ${
                   isInView ? 'scroll-item-visible' : 'scroll-item-hidden'
                 }`}
               >
                 {/* Giant Step Number Badge */}
                 <div 
-                  className={`absolute -top-2.5 sm:-top-3.5 -left-2.5 sm:-left-3.5 w-8 h-8 sm:w-11 sm:h-11 ${step.badgeColor} ${step.numColor} neo-border flex items-center justify-center font-['Space_Grotesk'] text-base sm:text-2xl font-black z-20 -rotate-12 group-hover:rotate-0 transition-transform neo-shadow-xs`}
+                  className={`absolute -top-2.5 sm:-top-3.5 -left-2 sm:-left-3.5 w-7 h-7 sm:w-11 sm:h-11 ${step.badgeColor} ${step.numColor} neo-border flex items-center justify-center font-['Space_Grotesk'] text-sm sm:text-2xl font-black z-20 -rotate-12 group-hover:rotate-0 transition-transform neo-shadow-xs`}
                 >
                   {step.num}
                 </div>
 
                 <div>
                   {/* Step Title Header */}
-                  <div className="flex items-center justify-between mb-1 sm:mb-2.5 mt-0.5 pl-3 sm:pl-4">
-                    <h3 className="font-['Space_Grotesk'] text-sm sm:text-lg md:text-xl font-black uppercase text-black">
+                  <div className="flex items-center justify-between mb-1 sm:mb-2.5 mt-0 pl-2.5 sm:pl-4">
+                    <h3 className="font-['Space_Grotesk'] text-xs sm:text-lg md:text-xl font-black uppercase text-black">
                       {step.title}
                     </h3>
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 bg-gray-100 neo-border-sm rounded-full flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-transform">
-                      <Icon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-black stroke-[2.5]" />
+                    <div className="w-5 h-5 sm:w-8 sm:h-8 bg-gray-100 neo-border-sm rounded-full flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-transform">
+                      <Icon className="w-3 h-3 sm:w-4.5 sm:h-4.5 text-black stroke-[2.5]" />
                     </div>
                   </div>
 
                   {/* Step Description */}
-                  <p className="text-[11px] sm:text-xs md:text-sm font-bold text-gray-800 leading-tight sm:leading-relaxed mb-2 sm:mb-3.5">
+                  <p className="text-[10px] sm:text-xs md:text-sm font-bold text-gray-800 leading-tight sm:leading-relaxed mb-1 sm:mb-3.5">
                     {step.desc}
                   </p>
                 </div>
 
-                {/* Visual Mini Mockup Preview Box */}
-                <div>
+                {/* Visual Mini Mockup Preview Box (Shown on Tablet & Desktop) */}
+                <div className="hidden sm:block">
                   <div className={`p-1.5 sm:p-2.5 rounded neo-border-sm ${step.preview.bg} border sm:border-2 mb-1 sm:mb-2`}>
                     <div className="text-[9px] sm:text-[10px] font-['Space_Grotesk'] font-black uppercase text-gray-500 mb-0.5">
                       {step.preview.tag}
@@ -172,8 +172,8 @@ export default function StepGuide({ onTryNow }) {
           })}
         </div>
 
-        {/* Bottom Fast Action Banner */}
-        <div className={`mt-6 md:mt-8 w-full max-w-2xl bg-white p-3.5 md:p-4 neo-border neo-shadow flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left ${isInView ? 'scroll-item-visible' : 'scroll-item-hidden'}`}>
+        {/* Bottom Fast Action Banner (Shown on Tablet & Desktop) */}
+        <div className={`hidden sm:flex mt-4 md:mt-8 w-full max-w-2xl bg-white p-3 md:p-4 neo-border neo-shadow flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left ${isInView ? 'scroll-item-visible' : 'scroll-item-hidden'}`}>
           <div>
             <div className="font-['Space_Grotesk'] font-black text-sm md:text-base text-black">
               Sudah punya link video favoritmu?
