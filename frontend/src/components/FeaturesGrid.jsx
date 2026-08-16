@@ -84,8 +84,8 @@ export default function FeaturesGrid() {
           </p>
         </div>
 
-        {/* Grid of features (Optimized to fit 100% on screen) */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-5">
+        {/* Grid of features (Responsive 1-col on mobile, 2 on tablet, 3 on desktop) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {features.map((feat, idx) => {
             const Icon = feat.icon;
             return (
@@ -93,32 +93,32 @@ export default function FeaturesGrid() {
                 key={idx}
                 onMouseEnter={() => sounds.playPop(400 + idx * 50)}
                 style={{ transitionDelay: `${idx * 60}ms` }}
-                className={`bg-white neo-border neo-shadow p-4 md:p-5 relative group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between ${
+                className={`bg-white neo-border neo-shadow p-5 md:p-6 relative group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between ${
                   isInView ? 'scroll-item-visible' : 'scroll-item-hidden'
                 }`}
               >
                 {/* Badge sticker */}
-                <div className="absolute -top-2.5 right-3 bg-black text-white px-2 py-0.5 font-['Space_Grotesk'] font-black text-[10px] uppercase rounded">
+                <div className="absolute -top-3 right-4 bg-black text-white px-2.5 py-0.5 font-['Space_Grotesk'] font-black text-[11px] uppercase rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)]">
                   {feat.badge}
                 </div>
 
                 <div>
-                  <div className={`w-10 h-10 sm:w-11 sm:h-11 ${feat.color} neo-border-sm flex items-center justify-center neo-shadow-xs mb-3 group-hover:rotate-6 transition-transform`}>
-                    <Icon className={`w-5 h-5 sm:w-5.5 sm:h-5.5 ${feat.textColor || 'text-black'} stroke-[2.5]`} />
+                  <div className={`w-11 h-11 sm:w-12 sm:h-12 ${feat.color} neo-border-sm flex items-center justify-center neo-shadow-xs mb-3.5 group-hover:rotate-6 transition-transform`}>
+                    <Icon className={`w-5.5 h-5.5 sm:w-6 sm:h-6 ${feat.textColor || 'text-black'} stroke-[2.5]`} />
                   </div>
 
-                  <h3 className="font-['Space_Grotesk'] text-base sm:text-lg font-black uppercase text-black mb-1.5 leading-tight">
+                  <h3 className="font-['Space_Grotesk'] text-lg sm:text-xl font-black uppercase text-black mb-2 leading-tight">
                     {feat.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm font-bold text-gray-700 leading-relaxed line-clamp-3">
+                  <p className="text-xs sm:text-sm font-bold text-gray-700 leading-relaxed mb-3">
                     {feat.desc}
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-black/10 flex items-center justify-between text-[11px] font-['Space_Grotesk'] font-black text-black">
+                <div className="mt-3 pt-3 border-t border-black/10 flex items-center justify-between text-xs font-['Space_Grotesk'] font-black text-black">
                   <span>AKTIF &amp; SIAP PAKAI</span>
-                  <span className="text-[#00E599] text-sm">●</span>
+                  <span className="text-[#00E599] text-base">●</span>
                 </div>
               </div>
             );

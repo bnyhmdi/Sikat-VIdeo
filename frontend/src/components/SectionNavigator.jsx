@@ -75,7 +75,7 @@ export default function SectionNavigator() {
   return (
     <nav 
       aria-label="Section Navigator" 
-      className="fixed right-3 md:right-5 top-1/2 -translate-y-1/2 z-[9999] flex flex-col items-center gap-1.5 p-1.5 md:p-2 bg-white/95 backdrop-blur-sm neo-border-sm neo-shadow select-none"
+      className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-[9999] flex-col items-center gap-1.5 p-2 bg-white/95 backdrop-blur-sm neo-border-sm neo-shadow select-none"
     >
       {/* Quick Scroll To Top Button */}
       <button

@@ -33,7 +33,7 @@ export default function StepGuide({ onTryNow }) {
         bg: "bg-[#FFF0F0]",
         border: "border-red-300"
       },
-      rotation: "rotate-[-1deg]"
+      rotation: "rotate-0 sm:-rotate-1"
     },
     {
       num: "02",
@@ -48,7 +48,7 @@ export default function StepGuide({ onTryNow }) {
         bg: "bg-[#FFFDEB]",
         border: "border-amber-300"
       },
-      rotation: "rotate-[1deg]"
+      rotation: "rotate-0 sm:rotate-1"
     },
     {
       num: "03",
@@ -63,7 +63,7 @@ export default function StepGuide({ onTryNow }) {
         bg: "bg-[#E8FBE8]",
         border: "border-emerald-300"
       },
-      rotation: "rotate-[-1deg]"
+      rotation: "rotate-0 sm:-rotate-1"
     }
   ];
 

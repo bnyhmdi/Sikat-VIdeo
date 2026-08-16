@@ -92,8 +92,8 @@ export default function PlatformGrid({ onSelectPlatform }) {
         </p>
       </div>
 
-      {/* Grid of Platform Cards (Optimized to fit 100% in viewport) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4 max-w-6xl w-full relative z-10">
+      {/* Grid of Platform Cards (Responsive 1-col on mobile, 2 on tablet, 4 on desktop) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 max-w-6xl w-full relative z-10">
         {platformList.map((p, idx) => {
           const Icon = p.icon;
           return (
@@ -104,13 +104,13 @@ export default function PlatformGrid({ onSelectPlatform }) {
                 backgroundColor: p.bgCard,
                 transitionDelay: `${idx * 60}ms`
               }}
-              className={`neo-border neo-shadow p-3.5 sm:p-4 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:rotate-1 relative group ${
+              className={`neo-border neo-shadow p-4 sm:p-5 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:rotate-1 relative group ${
                 isInView ? 'scroll-item-visible' : 'scroll-item-hidden'
               }`}
             >
               {/* Corner Badge */}
               <div 
-                className="absolute -top-2.5 -right-2 px-2 py-0.5 font-['Space_Grotesk'] font-black text-[10px] neo-border-sm shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] rotate-3 group-hover:rotate-0 transition-transform"
+                className="absolute -top-3 -right-2 px-2.5 py-0.5 font-['Space_Grotesk'] font-black text-[11px] neo-border-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rotate-3 group-hover:rotate-0 transition-transform"
                 style={{ backgroundColor: p.badgeBg, color: p.badgeBg === '#FF5C5C' ? '#ffffff' : '#000000' }}
               >
                 {p.badge}
@@ -118,31 +118,31 @@ export default function PlatformGrid({ onSelectPlatform }) {
 
               <div>
                 {/* Platform Icon & Name */}
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white neo-border-sm rounded-full flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] group-hover:rotate-12 transition-transform duration-300 shrink-0">
-                    <Icon className="w-5 h-5 sm:w-5.5 sm:h-5.5" style={{ color: p.color === '#000000' ? '#1b1b1b' : p.color }} />
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 bg-white neo-border-sm rounded-full flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] group-hover:rotate-12 transition-transform duration-300 shrink-0">
+                    <Icon className="w-5.5 h-5.5 sm:w-6 sm:h-6" style={{ color: p.color === '#000000' ? '#1b1b1b' : p.color }} />
                   </div>
                   <div className="overflow-hidden">
-                    <h3 className="font-['Space_Grotesk'] text-base sm:text-lg font-black text-black leading-tight truncate">
+                    <h3 className="font-['Space_Grotesk'] text-lg sm:text-xl font-black text-black leading-tight truncate">
                       {p.name}
                     </h3>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-600">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-600">
                       Multi-Format
                     </span>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-xs font-bold text-gray-800 mb-2.5 leading-relaxed line-clamp-2">
+                <p className="text-xs sm:text-sm font-bold text-gray-800 mb-3 leading-relaxed">
                   {p.desc}
                 </p>
 
                 {/* Supported tags */}
-                <div className="flex flex-wrap gap-1 mb-3">
-                  {p.supported.slice(0, 2).map((item, i) => (
+                <div className="flex flex-wrap gap-1.5 mb-3.5">
+                  {p.supported.slice(0, 3).map((item, i) => (
                     <span 
                       key={i} 
-                      className="bg-white/90 neo-border-sm text-[10px] font-['Space_Grotesk'] font-bold px-1.5 py-0.2"
+                      className="bg-white/90 neo-border-sm text-[11px] font-['Space_Grotesk'] font-bold px-2 py-0.5"
                     >
                       ✓ {item}
                     </span>
@@ -151,10 +151,10 @@ export default function PlatformGrid({ onSelectPlatform }) {
               </div>
 
               {/* Bottom Action */}
-              <div className="pt-2 border-t-2 border-black/15 flex items-center justify-between font-['Space_Grotesk'] text-[11px] font-black uppercase text-black">
+              <div className="pt-2.5 border-t-2 border-black/15 flex items-center justify-between font-['Space_Grotesk'] text-xs font-black uppercase text-black">
                 <span>Coba Sikat</span>
-                <div className="w-5 h-5 bg-[#FFDE00] neo-border-sm rounded flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <div className="w-6 h-6 bg-[#FFDE00] neo-border-sm rounded flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                  <ArrowUpRight className="w-4 h-4" />
                 </div>
               </div>
 
@@ -167,27 +167,27 @@ export default function PlatformGrid({ onSelectPlatform }) {
           href="mailto:januarcproject@gmail.com?subject=Request%20Platform%20Baru%20-%20SikatVideo&body=Halo%20Januarc%20Project,%0A%0ASaya%20ingin%20mengusulkan%20penambahan%20platform%20baru%20di%20SikatVideo:%0A-%20Nama%20Platform:%20%0A-%20Contoh%20Link%20Konten:%20%0A-%20Catatan%20Tambahan:%20%0A%0ATerima%20kasih!"
           onClick={() => sounds.playClick()}
           style={{ transitionDelay: `${platformList.length * 60}ms` }}
-          className={`bg-[#FFDE00] neo-border neo-shadow p-3.5 sm:p-4 flex flex-col justify-between cursor-pointer hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] -rotate-1 transition-all group ${
+          className={`bg-[#FFDE00] neo-border neo-shadow p-4 sm:p-5 flex flex-col justify-between cursor-pointer hover:-translate-y-1.5 hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] -rotate-1 transition-all group ${
             isInView ? 'scroll-item-visible' : 'scroll-item-hidden'
           }`}
           title="Kirim Usulan Platform ke Email Pengembang (januarcproject@gmail.com)"
         >
           <div>
-            <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white neo-border-sm rounded-full flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] mb-2.5 group-hover:scale-110 transition-transform">
-              <Sparkles className="w-5 h-5 text-black fill-black" />
+            <div className="w-11 h-11 sm:w-12 sm:h-12 bg-white neo-border-sm rounded-full flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] mb-3 group-hover:scale-110 transition-transform">
+              <Sparkles className="w-5.5 h-5.5 text-black fill-black" />
             </div>
-            <h3 className="font-['Space_Grotesk'] text-base sm:text-lg font-black text-black mb-1">
+            <h3 className="font-['Space_Grotesk'] text-lg sm:text-xl font-black text-black mb-1">
               Request Platform?
             </h3>
-            <p className="text-xs font-bold text-gray-900 leading-relaxed line-clamp-2">
+            <p className="text-xs sm:text-sm font-bold text-gray-900 leading-relaxed mb-3">
               Mau kami tambahkan platform lain seperti CapCut atau Bstation? Kirim masukan kamu!
             </p>
           </div>
 
-          <div className="pt-2 border-t-2 border-black/15 flex items-center justify-between font-['Space_Grotesk'] text-[11px] font-black uppercase text-black">
+          <div className="pt-2.5 border-t-2 border-black/15 flex items-center justify-between font-['Space_Grotesk'] text-xs font-black uppercase text-black">
             <span>Kirim Email Usulan</span>
-            <div className="w-5 h-5 bg-white neo-border-sm rounded flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-              <Mail className="w-3.5 h-3.5 text-black" />
+            <div className="w-6 h-6 bg-white neo-border-sm rounded flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+              <Mail className="w-4 h-4 text-black" />
             </div>
           </div>
         </a>
