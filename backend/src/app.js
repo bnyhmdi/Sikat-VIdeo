@@ -1,5 +1,6 @@
 /**
  * SikatVideo - Express App Setup & Middleware Registration
+ * Built for Vercel Serverless & Node.js Production
  */
 
 const express = require('express');
