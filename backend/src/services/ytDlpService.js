@@ -190,10 +190,25 @@ class YtDlpService {
       return [];
     }
 
+    // 1. Check for Environment Variable cookies (Vercel Serverless / Cloud Hosting)
+    const envCookies = process.env.COOKIES_DATA || process.env.INSTAGRAM_COOKIES || process.env.COOKIES_TXT;
+    if (envCookies && envCookies.trim()) {
+      try {
+        const envCookiePath = path.join(os.tmpdir(), 'cookies.txt');
+        fs.writeFileSync(envCookiePath, envCookies.trim());
+        logger.info(`🍪 Using cookies from environment variable at ${envCookiePath}`);
+        return ['--cookies', envCookiePath];
+      } catch (e) {
+        logger.warn('Failed to write cookies from env:', e.message);
+      }
+    }
+
+    // 2. Check candidate local file paths
     const candidatePaths = [
       path.join(process.cwd(), 'cookies.txt'),
       path.join(__dirname, '../../cookies.txt'),
-      path.join(__dirname, '../../bin/cookies.txt')
+      path.join(__dirname, '../../bin/cookies.txt'),
+      path.join(os.tmpdir(), 'cookies.txt')
     ];
     for (const cp of candidatePaths) {
       if (fs.existsSync(cp)) {
