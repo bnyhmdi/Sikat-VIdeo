@@ -14,6 +14,8 @@ const fileService = require('./fileService');
 const platformService = require('./platformService');
 const { sanitizeCleanFilename } = require('../utils/helpers');
 
+const os = require('os');
+
 class YtDlpService {
   constructor() {
     this.binPath = this.resolveYtDlpBinary();
@@ -32,9 +34,14 @@ class YtDlpService {
     const isWin = process.platform === 'win32';
     const binName = isWin ? 'yt-dlp.exe' : 'yt-dlp';
     const localBinPath = path.join(config.paths.bin, binName);
+    const tmpBinPath = path.join(os.tmpdir(), binName);
 
     if (fs.existsSync(localBinPath)) {
       return localBinPath;
+    }
+
+    if (fs.existsSync(tmpBinPath)) {
+      return tmpBinPath;
     }
 
     try {
@@ -42,7 +49,82 @@ class YtDlpService {
       return 'yt-dlp';
     } catch (e) {}
 
-    return 'yt-dlp';
+    return localBinPath;
+  }
+
+  async ensureBinaryAvailable() {
+    const isWin = process.platform === 'win32';
+
+    // 1. If this.binPath exists on disk, return it
+    if (this.binPath && this.binPath !== 'yt-dlp' && fs.existsSync(this.binPath)) {
+      if (!isWin) {
+        try { fs.chmodSync(this.binPath, 0o755); } catch (e) {}
+      }
+      return this.binPath;
+    }
+
+    // 2. Check if installed in system PATH
+    try {
+      execSync(isWin ? 'where yt-dlp' : 'which yt-dlp', { stdio: 'ignore' });
+      this.binPath = 'yt-dlp';
+      return 'yt-dlp';
+    } catch (e) {}
+
+    // 3. Check os.tmpdir()
+    const binName = isWin ? 'yt-dlp.exe' : 'yt-dlp';
+    const candidatePath1 = path.join(config.paths.bin, binName);
+    const candidatePath2 = path.join(os.tmpdir(), binName);
+
+    if (fs.existsSync(candidatePath1)) {
+      if (!isWin) {
+        try { fs.chmodSync(candidatePath1, 0o755); } catch (e) {}
+      }
+      this.binPath = candidatePath1;
+      return candidatePath1;
+    }
+
+    if (fs.existsSync(candidatePath2)) {
+      if (!isWin) {
+        try { fs.chmodSync(candidatePath2, 0o755); } catch (e) {}
+      }
+      this.binPath = candidatePath2;
+      return candidatePath2;
+    }
+
+    // 4. Download latest standalone binary on-demand (e.g. on Vercel Linux Serverless)
+    const downloadDest = path.join(os.tmpdir(), binName);
+    logger.info(`⚡ [YtDlpService] Auto-downloading standalone yt-dlp binary to ${downloadDest}...`);
+    const downloadUrl = isWin
+      ? 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe'
+      : 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp';
+
+    await new Promise((resolve, reject) => {
+      const getWithRedirect = (url) => {
+        https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
+          if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+            return getWithRedirect(res.headers.location);
+          }
+          if (res.statusCode !== 200) {
+            return reject(new Error(`Failed to download yt-dlp: HTTP ${res.statusCode}`));
+          }
+          const file = fs.createWriteStream(downloadDest);
+          res.pipe(file);
+          file.on('finish', () => {
+            file.close(() => {
+              if (!isWin) {
+                try { fs.chmodSync(downloadDest, 0o755); } catch (e) {}
+              }
+              resolve();
+            });
+          });
+        }).on('error', reject);
+      };
+      getWithRedirect(downloadUrl);
+    });
+
+    this.binPath = downloadDest;
+    logger.info(`✅ [YtDlpService] Standalone yt-dlp binary ready at ${downloadDest}`);
+    return downloadDest;
   }
 
   resolveFfmpegBinary() {
@@ -53,6 +135,9 @@ class YtDlpService {
     try {
       const ffmpegStatic = require('ffmpeg-static');
       if (ffmpegStatic && fs.existsSync(ffmpegStatic)) {
+        if (process.platform !== 'win32') {
+          try { fs.chmodSync(ffmpegStatic, 0o755); } catch (e) {}
+        }
         return ffmpegStatic;
       }
     } catch (e) {}
@@ -277,9 +362,11 @@ class YtDlpService {
 
     baseArgs.push(url);
 
+    const binary = await this.ensureBinaryAvailable();
+
     return new Promise((resolve, reject) => {
       logger.info(`🔍 Fetching metadata with yt-dlp: ${url}`);
-      const proc = spawn(this.binPath, baseArgs, { windowsHide: true });
+      const proc = spawn(binary, baseArgs, { windowsHide: true });
 
       let stdoutData = '';
       let stderrData = '';
@@ -667,8 +754,10 @@ class YtDlpService {
 
     logger.info(`🚀 [YtDlpService] Starting yt-dlp download: ${url}`);
 
+    const binary = await this.ensureBinaryAvailable();
+
     return new Promise((resolve, reject) => {
-      const proc = spawn(this.binPath, args, { windowsHide: true });
+      const proc = spawn(binary, args, { windowsHide: true });
       let stderrLog = '';
 
       proc.stdout.on('data', (data) => {
