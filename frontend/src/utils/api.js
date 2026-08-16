@@ -1,9 +1,24 @@
 /**
  * SikatVideo - Frontend API Client
- * Connects React UI to Express.js + yt-dlp Backend
+ * Connects React UI to Express.js Backend (Works both on Localhost and Vercel Serverless)
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const getApiBaseUrl = () => {
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL;
+  }
+  if (typeof window !== 'undefined') {
+    // When running locally on port 5173 without proxy, default to 3000
+    if (window.location.hostname === 'localhost' && window.location.port === '5173') {
+      return 'http://localhost:3000/api';
+    }
+    // In production / Vercel / same origin deployment
+    return '/api';
+  }
+  return '/api';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 /**
  * Fetch real media metadata from backend
@@ -77,7 +92,12 @@ export function startDownloadWithProgress({ url, type, quality, formatId, mediaU
           }
         } else if (payload.type === 'complete') {
           eventSource.close();
-          const fileDownloadUrl = `http://localhost:3000${payload.downloadUrl}`;
+          const origin = typeof window !== 'undefined' ? window.location.origin : '';
+          const base = API_BASE_URL.replace(/\/api\/?$/, '');
+          const fileDownloadUrl = payload.downloadUrl.startsWith('http')
+            ? payload.downloadUrl
+            : `${base || origin}${payload.downloadUrl}`;
+
           if (onComplete) {
             onComplete({
               downloadUrl: fileDownloadUrl,
