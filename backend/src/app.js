@@ -70,8 +70,9 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Mount Main API Router
+// Mount Main API Router on /api and root fallback
 app.use('/api', routes);
+app.use('/', routes);
 
 // 404 Route Handler
 app.use((req, res) => {
